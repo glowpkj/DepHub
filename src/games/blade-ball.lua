@@ -13,7 +13,7 @@ local State = {
 }
 
 function State:GetRealBall()
-    if not self.RealBallEnabled or self.Destroyed then return nil end
+    if self.Destroyed then return nil end
     local balls = game:GetService("Workspace"):FindFirstChild("Balls")
     if not balls then return nil end
 
@@ -64,7 +64,63 @@ function State:SetRealBallEnabled(value)
     end
 end
 
+function State:SetAutoHitEnabled(enabled)
+    if self.Destroyed then return end
+    if not enabled then
+        if self.AutoHitConnection then
+            self.AutoHitConnection:Disconnect()
+            self.AutoHitConnection = nil
+        end
+        return
+    end
+    if self.AutoHitConnection then return end
+
+    local click = mouse1click or env.mouse1click
+    if type(click) ~= "function" then
+        warn("[DepHub] Auto Hit requires mouse1click.")
+        return
+    end
+
+    local player = game:GetService("Players").LocalPlayer
+    local previousBall, previousRoot, previousOffset
+    local wasInside = false
+    self.AutoHitConnection = game:GetService("RunService").Heartbeat:Connect(function()
+        local character = player.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+        local ball = self:GetRealBall()
+        if not root or not ball then
+            previousBall, previousRoot, previousOffset = nil, nil, nil
+            wasInside = false
+            return
+        end
+
+        local offset = ball.Position - root.Position
+        local radius = 3 + math.max(ball.Size.X, ball.Size.Y, ball.Size.Z) / 2
+        local inside = offset:Dot(offset) <= radius * radius
+        local crossed = false
+
+        -- Usa o movimento relativo para detectar travessias entre frames.
+        if previousBall == ball and previousRoot == root then
+            local step = offset - previousOffset
+            local lengthSquared = step:Dot(step)
+            if not wasInside and not inside and lengthSquared > 0 then
+                local t = math.clamp(-previousOffset:Dot(step) / lengthSquared, 0, 1)
+                local closest = previousOffset + step * t
+                crossed = closest:Dot(closest) <= radius * radius
+            end
+        else
+            wasInside = false
+        end
+
+        local entered = inside and not wasInside
+        previousBall, previousRoot, previousOffset = ball, root, offset
+        wasInside = inside
+        if entered or crossed then click() end
+    end)
+end
+
 function State:Destroy()
+    self:SetAutoHitEnabled(false)
     self:SetRealBallEnabled(false)
     self.Destroyed = true
     if env[STATE_KEY] == self then env[STATE_KEY] = nil end
@@ -80,6 +136,13 @@ local section = Kit and Kit.Panel("ESP", "Visual", "REAL BALL", "Left")
 if section then
     section:CreateToggle("Real Ball ESP", false, function(value)
         State:SetRealBallEnabled(value)
+    end)
+end
+
+local combat = Kit and Kit.Panel("Combat", "Combat", "AUTO HIT", "Left")
+if combat then
+    combat:CreateToggle("Auto Hit", false, function(value)
+        State:SetAutoHitEnabled(value == true)
     end)
 end
 
