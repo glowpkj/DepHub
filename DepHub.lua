@@ -76,7 +76,7 @@ end
 
 local BACKEND_KEYS = {
     "AOTR", "TSB", "MM2", "NoobPiece", "BloxFruits", "Universal", "Runtime", "Volleyball42",
-    "BloodStrike", "StealAnEgg", "ViolenceDistrict", "StealAnExu"
+    "BloodStrike", "StealAnEgg", "ViolenceDistrict", "StealAnExu", "BladeBall"
 }
 
 local HANDLE_KEYS = {
