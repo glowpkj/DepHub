@@ -42,7 +42,7 @@ function State:SetRealBallEnabled(value)
             if not ball then return end
 
             local highlight = Instance.new("Highlight")
-            highlight.Name = "DepHubRealBallESP"
+            highlight.Name = "dephubESP"
             highlight.Adornee = ball
             highlight.FillColor = Color3.fromRGB(75, 220, 255)
             highlight.FillTransparency = 0.55
