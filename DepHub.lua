@@ -472,6 +472,8 @@ end
 if env.__DEPHUB_SELF_UPDATE_ATTEMPT == VERSION then env.__DEPHUB_SELF_UPDATE_ATTEMPT = nil end
 
 local targets = {
+    ["13772394625"] = {Core = "src/games/blade-ball.lua"},
+    ["4777817887"] = {Core = "src/games/blade-ball.lua"},
     ["13379208636"] = {Core = "src/games/aotr.lua", AOTR = true},
     ["4658598196"] = {Core = "src/games/aotr.lua", AOTR = true},
     ["994732206"] = {Core = "src/games/bloxfruits.lua"},
