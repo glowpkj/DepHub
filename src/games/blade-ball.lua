@@ -93,9 +93,9 @@ function State:SetAutoHitEnabled(enabled)
     end
     if self.AutoHitConnection then return end
 
-    local click = mouse1click or env.mouse1click
-    if type(click) ~= "function" then
-        warn("[DepHub] Auto Hit requires mouse1click.")
+    local ok, input = pcall(game.GetService, game, "VirtualInputManager")
+    if not ok or not input then
+        warn("[DepHub] Auto Hit requires keyboard simulation.")
         return
     end
 
@@ -133,7 +133,16 @@ function State:SetAutoHitEnabled(enabled)
         local entered = inside and not wasInside
         previousBall, previousRoot, previousOffset = ball, root, offset
         wasInside = inside
-        if entered or crossed then click() end
+        if entered or crossed then
+            local sent, err = pcall(function()
+                input:SendKeyEvent(true, Enum.KeyCode.F, false, game)
+                input:SendKeyEvent(false, Enum.KeyCode.F, false, game)
+            end)
+            if not sent then
+                self:SetAutoHitEnabled(false)
+                warn("[DepHub] Auto Hit could not send F: " .. tostring(err))
+            end
+        end
     end)
 end
 
