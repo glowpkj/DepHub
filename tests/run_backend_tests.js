@@ -9,7 +9,7 @@ if (!luau) throw new Error('Usage: node tests/run_backend_tests.js /path/to/luau
 const files = ['src/games/aotr.lua', 'src/games/features/aotr/assistance.lua', 'DepHub.lua', 'loader.lua', 'src/games/bloxfruits.lua', 'src/games/universal.lua',
   'src/games/features/bloxfruits/bladhits.lua', 'src/games/features/bloxfruits/net-hook.lua', 'src/games/features/bloxfruits/silentaim.lua', 'src/games/features/bloxfruits/player.lua', 'src/games/features/bloxfruits/esp.lua',
   'src/games/rt3.lua', 'src/core/runtime.lua', 'src/core/updater.lua', 'src/core/scheduler.lua', 'src/core/health-monitor.lua',
-  'src/core/demon-ui.lua', 'src/core/ui-kit.lua',
+  'src/core/ui-adapter.lua', 'src/core/ui-kit.lua',
   'src/games/noobpiece.lua',
   'src/games/features/mm2/roletracker.lua', 'src/games/features/tsb/autoblock-v3.lua',
   'src/games/tsb.lua', 'src/games/volleyball42.lua'];
@@ -78,7 +78,7 @@ const harness = fs.readFileSync(path.join(__dirname, 'backend_harness.luau'), 'u
     // for the tests that want to compile it directly. The adapter source is
     // exposed too so the render test can drive the real shell contract.
     const library = fs.readFileSync(path.join(root, 'src/dephubv2lib.lua'), 'utf8');
-    const adapter = fs.readFileSync(path.join(root, 'src/core/demon-ui.lua'), 'utf8');
+    const adapter = fs.readFileSync(path.join(root, 'src/core/ui-adapter.lua'), 'utf8');
     return 'local _THEME_SOURCE = ' + quote(library) + '\n'
       + 'local _THEME_PARTS = {}\n'
       + 'local _ADAPTER_SOURCE = ' + quote(adapter);

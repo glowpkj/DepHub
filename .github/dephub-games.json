@@ -4,7 +4,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -26,7 +26,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -51,7 +51,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -70,7 +70,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -90,7 +90,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -106,7 +106,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -122,7 +122,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -147,7 +147,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -172,7 +172,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -200,7 +200,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -216,7 +216,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -237,7 +237,7 @@
     "files": [
       "DepHub.lua",
       "src/version.txt",
-      "src/core/demon-ui.lua",
+      "src/core/ui-adapter.lua",
       "src/core/ui-kit.lua",
       "src/core/config-store.lua",
       "src/dephubv2lib.lua",
@@ -252,6 +252,19 @@
       "src/games/features/stealanexu/autohop.lua",
       "src/games/features/stealanexu/autoplace.lua",
       "src/games/updates/103076400317371.txt"
+    ]
+  },
+  "4777817887": {
+    "name": "Blade Ball",
+    "files": [
+      "DepHub.lua",
+      "src/version.txt",
+      "src/core/ui-adapter.lua",
+      "src/core/ui-kit.lua",
+      "src/core/updater.lua",
+      "src/core/diagnostics.lua",
+      "src/games/blade-ball.lua",
+      "src/games/updates/4777817887.txt"
     ]
   }
 }

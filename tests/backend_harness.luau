@@ -1015,7 +1015,7 @@ local function sandbox(placeId, gameId)
     -- game, so no mode/profile is passed here.
     function context:MountUI(options)
         options = options or {}
-        local demon = env.loadstring(sources['src/core/demon-ui.lua'])()
+        local demon = env.loadstring(sources['src/core/ui-adapter.lua'])()
         local window = demon.new({
             Name = 'DepHub',
             Version = options.Version or 'test'

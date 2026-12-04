@@ -2,7 +2,7 @@
 --
 -- The backend harness stubs the shell's library (DOD_LIBRARY_STUB) and its
 -- Instance double deliberately rejects GUI classes, so nothing else in the suite
--- ever loads the REAL src/dephubv2lib.lua or the REAL src/core/demon-ui.lua.
+-- ever loads the REAL src/dephubv2lib.lua or the REAL src/core/ui-adapter.lua.
 -- That meant a regression in either could pass every test and only show up
 -- in-game.
 --
@@ -711,9 +711,9 @@ do
             return nil
         end
         local adapterChunk, adapterError = renderLoadstring(adapterSource, "demon-ui")
-        check(adapterChunk ~= nil, "src/core/demon-ui.lua compiles: " .. tostring(adapterError))
+        check(adapterChunk ~= nil, "src/core/ui-adapter.lua compiles: " .. tostring(adapterError))
         local adapterOk, adapter = pcall(adapterChunk)
-        check(adapterOk, "src/core/demon-ui.lua runs: " .. tostring(adapter))
+        check(adapterOk, "src/core/ui-adapter.lua runs: " .. tostring(adapter))
         check(type(adapter) == "table" and type(adapter.new) == "function", "the adapter exposes new")
 
         local ui = adapter.new({Name = "DepHub", Version = "0.0.0"})
