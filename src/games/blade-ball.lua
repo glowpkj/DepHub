@@ -10,6 +10,7 @@ local State = {
     UniverseId = game.GameId,
     Destroyed = false,
     RealBallEnabled = false,
+    HitboxRadius = 3,
 }
 
 function State:GetRealBall()
@@ -95,7 +96,7 @@ function State:SetAutoHitEnabled(enabled)
         end
 
         local offset = ball.Position - root.Position
-        local radius = 3 + math.max(ball.Size.X, ball.Size.Y, ball.Size.Z) / 2
+        local radius = self.HitboxRadius + math.max(ball.Size.X, ball.Size.Y, ball.Size.Z) / 2
         local inside = offset:Dot(offset) <= radius * radius
         local crossed = false
 
@@ -141,8 +142,12 @@ end
 
 local combat = Kit and Kit.Panel("Combat", "Combat", "AUTO HIT", "Left")
 if combat then
-    combat:CreateToggle("Auto Hit", false, function(value)
+    local row = Kit.Row(combat) or combat
+    row:CreateToggle("Auto Hit", false, function(value)
         State:SetAutoHitEnabled(value == true)
+    end)
+    row:CreateSlider("Hitbox Radius", 1, 20, State.HitboxRadius, function(value)
+        State.HitboxRadius = math.clamp(value, 1, 20)
     end)
 end
 
