@@ -1,25 +1,23 @@
 # Contribuindo com o DepHub
 
-O contrato completo do repositório está em **[`DEPHUB-CONVENCOES.txt`](DEPHUB-CONVENCOES.txt)**.
-Leia antes de programar, corrigir um jogo ou adicionar um jogo novo.
+Leia as [convenções do projeto](DEPHUB-CONVENCOES.txt) antes de editar. A seção 9 reúne as verificações exigidas para mudanças de código.
 
-Resumo do que esse arquivo diz:
+## Onde mexer
 
-- **Organize por categoria, nunca por nome de jogo.** As abas seguem a finalidade
-  (`Visual`, `Combat`, `Farm`, `Movement`, `Player`, `World`, `Misc`, `Settings`),
-  iguais em todo jogo. Cada jogo cria só as categorias que usa.
-- **Frontend e backend refletem a mesma organização.** Cada recurso mora em uma
-  categoria lógica, sem duplicação.
-- **O shell compartilhado é dono de toda a GUI.** O backend nunca cria GUI crua;
-  usa a API (`UI:CreateCategory/CreateTab`, `tab:CreateSection(titulo, coluna)`,
-  `section:CreateToggle/Slider/Dropdown/...`).
-- **`CreateSection` só aceita `"Left"` ou `"Right"`.** Qualquer outro valor
-  descarta a seção e deixa a aba **vazia** — bug real, ver seção 8 do txt.
-- **Todo controle muda comportamento de verdade**, e todo recurso ligado desliga
-  limpo no `Destroy()`.
-- **Nunca simule funcionamento.** Se não dá para implementar confiável, explique
-  por quê em vez de entregar um stub que finge funcionar.
+| Caminho | Conteúdo |
+| --- | --- |
+| `loader.lua` e `DepHub.lua` | Pontos de entrada. Os nomes fazem parte das URLs públicas. |
+| `src/core/` | Código compartilhado de interface, configuração e runtime. |
+| `src/games/` | Módulos por jogo, recursos e histórico de versões. |
+| `tests/` | Validação estrutural e testes de regressão. |
+| `diagnostics/` e `examples/` | Diagnósticos e exemplos. |
+| `tools/` | Ferramentas de desenvolvimento. |
+| `dist/DepHub.lua` | Artefato de release gerado. Edite a fonte em `src/` ou no ponto de entrada correspondente. |
 
-Antes de dar qualquer coisa como pronta, rode o gate inteiro
-(`run_backend_tests.js`, `validate_repo.js`, `bundle.js`, `verify_bundle.js`) —
-o checklist completo está na seção 9 do `DEPHUB-CONVENCOES.txt`.
+## Primeira mudança
+
+1. Abra a fonte do módulo relacionado e o teste mais próximo. Use os módulos vizinhos como referência para nomes e tratamento de erros.
+2. Mantenha o diff no comportamento em questão e siga a seção 9 das convenções para validar a mudança.
+3. Na revisão, indique o comportamento que mudou e quais verificações foram executadas.
+
+A versão de Node.js e a versão da CLI Luau usadas pelo CI estão no [workflow de regressão](.github/workflows/regression.yml).

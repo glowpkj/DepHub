@@ -66,7 +66,7 @@ real in-game instance/folder names (`Ilhas`, `MysteriousIsland`, `Cafe`,
 ## 4b. Default open/close key is N
 
 The shell's global default toggle key is `Enum.KeyCode.N`, set in
-`src/core/demon-ui.lua` (`WINDOW_OPTIONS.ToggleKey`) and as the theme
+`src/core/ui-adapter.lua` (`WINDOW_OPTIONS.ToggleKey`) and as the theme
 constructor default (`src/core/ui/theme/constructor.luau`). Where the loader or a
 backend does not pass a `ToggleKey`, the default is N. The player can rebind at
 runtime through the keybind overlay.
