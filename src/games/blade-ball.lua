@@ -120,7 +120,38 @@ function State:SetAutoHitEnabled(enabled)
     end)
 end
 
+function State:SetHitboxVisible(visible)
+    if self.Destroyed then return end
+    if not visible then
+        if self.HitboxPreviewConnection then
+            self.HitboxPreviewConnection:Disconnect()
+            self.HitboxPreviewConnection = nil
+            self.HitboxPreview:Destroy()
+            self.HitboxPreview = nil
+        end
+        return
+    end
+    if self.HitboxPreviewConnection then return end
+
+    local preview = Instance.new("SphereHandleAdornment")
+    preview.Name = "dephubHitbox"
+    preview.Color3 = Color3.fromRGB(75, 220, 255)
+    preview.Transparency = 0.8
+    preview.Radius = self.HitboxRadius
+    preview.Parent = game:GetService("Workspace")
+    self.HitboxPreview = preview
+
+    local player = game:GetService("Players").LocalPlayer
+    local function update()
+        local character = player.Character
+        preview.Adornee = character and character:FindFirstChild("HumanoidRootPart")
+    end
+    self.HitboxPreviewConnection = game:GetService("RunService").Heartbeat:Connect(update)
+    update()
+end
+
 function State:Destroy()
+    self:SetHitboxVisible(false)
     self:SetAutoHitEnabled(false)
     self:SetRealBallEnabled(false)
     self.Destroyed = true
@@ -148,6 +179,12 @@ if combat then
     end)
     row:CreateSlider("Hitbox Radius", 1, 20, State.HitboxRadius, function(value)
         State.HitboxRadius = math.clamp(value, 1, 20)
+        if State.HitboxPreview then
+            State.HitboxPreview.Radius = State.HitboxRadius
+        end
+    end)
+    combat:CreateToggle("Show Hitbox", false, function(value)
+        State:SetHitboxVisible(value == true)
     end)
 end
 
