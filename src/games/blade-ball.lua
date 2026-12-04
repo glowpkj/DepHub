@@ -17,29 +17,16 @@ function State:GetRealBall()
     if self.Destroyed then return nil end
     local world = game:GetService("Workspace")
 
-    local balls = world:FindFirstChild("Balls")
-    if balls then
-        for _, ball in ipairs(balls:GetChildren()) do
-            if ball:IsA("BasePart") and ball:GetAttribute("realBall") == true then
-                return ball
+    for _, folderName in ipairs({"Balls", "TrainingBalls"}) do
+        local balls = world:FindFirstChild(folderName)
+        if balls then
+            for _, ball in ipairs(balls:GetChildren()) do
+                if ball:IsA("BasePart") and ball:GetAttribute("realBall") == true then
+                    return ball
+                end
             end
         end
     end
-
-    local training = world:FindFirstChild("TrainingBalls")
-    if not training then return nil end
-
-    local lonePart
-    local count = 0
-    for _, ball in ipairs(training:GetChildren()) do
-        if ball:IsA("BasePart") then
-            local real = ball:GetAttribute("realBall")
-            if real == true then return ball end
-            count = count + 1
-            if real == nil then lonePart = ball end
-        end
-    end
-    if count == 1 then return lonePart end
     return nil
 end
 
