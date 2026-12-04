@@ -159,7 +159,7 @@ GitHubOwner="tlredz"
 },
 Default={
 Theme="Darker",
-UISize=UDim2.fromOffset(900,500),
+UISize=UDim2.fromOffset(680,360),
 TabSize=160
 },
 
@@ -943,7 +943,7 @@ createInstance("TextLabel","Title",{
 BackgroundTransparency=1,
 Font=Enum.Font.GothamMedium,
 Text=am.Title,
-TextSize=10,
+TextSize=13,
 TextXAlignment=Enum.TextXAlignment.Left,
 TextTransparency=(FirstTab and 0.3)or 0,
 TextTruncate=Enum.TextTruncate.AtEnd,
@@ -1029,7 +1029,7 @@ Size=UDim2.new(1,-20),
 Position=UDim2.fromScale(0,0.5),
 AnchorPoint=Vector2.new(0,0.5),
 BackgroundTransparency=1,
-TextSize=11,
+TextSize=14,
 ThemeTag={
 OBJECTS=C,
 TextColor3="Colors.Text.Default",
@@ -1047,7 +1047,7 @@ Size=UDim2.new(1,-20),
 Position=UDim2.new(0,12,0,15),
 BackgroundTransparency=1,
 TextWrapped=true,
-TextSize=8,
+TextSize=12,
 RichText=true,
 ThemeTag={
 OBJECTS=ar,
@@ -3090,10 +3090,28 @@ local aB=az.ContainerHolder
 
 local aC,aD,aE=al(self,ay,aA)
 
-local aF=J(aD,"Size",UDim2.new(1,0,1,0),0.3)
-local aG=UDim2.new(1,0,1,150)
+local restingPosition = aD.Position
+local tabArrival = TweenService:Create(aD, TweenInfo.new(0.24, Enum.EasingStyle.Quart), {
+    Position = restingPosition
+})
 
-local aH=0.45
+local pressScale = createInstance("UIScale", aC, {Scale = 1})
+local pressIn = J(pressScale, "Scale", 0.97, 0.09)
+local pressOut = TweenService:Create(pressScale, TweenInfo.new(0.22, Enum.EasingStyle.Back), {
+    Scale = 1
+})
+local function releasePress()
+    pressIn:Cancel()
+    pressOut:Play()
+end
+u(aC.MouseButton1Down, function()
+    pressOut:Cancel()
+    pressIn:Play()
+end)
+u(aC.MouseButton1Up, releasePress)
+u(aC.MouseLeave, releasePress)
+
+local aH=0.24
 
 local aI={
 J(aE,"BackgroundTransparency",0,aH),
@@ -3119,14 +3137,17 @@ aL(aI)
 ay.Selected=true
 aK:changeRendering(true)
 aK:update()
-aD.Parent=aB
-aD.Size=aG
-aF:Play()end local aN=function()
+aD.Position = UDim2.new(restingPosition.X.Scale, restingPosition.X.Offset, restingPosition.Y.Scale, restingPosition.Y.Offset + 7)
+aD.Parent = aB
+tabArrival:Play()
+end local aN=function()
 
 
 
 aL(aJ)
 ay.Selected=false
+tabArrival:Cancel()
+aD.Position = restingPosition
 aD.Parent=nil
 aK:changeRendering(false)end
 
@@ -4047,10 +4068,7 @@ if af and type(af.UISize)=="table"then
 local ak,al=unpack(af.UISize)
 
 if type(ak)=="number"and type(al)=="number"then
-local am=I.AbsoluteSize
-ak=math.clamp(ak,850,1000)
-al=math.clamp(al,480,500)
-ah=UDim2.fromOffset(ak,al)
+ah=UDim2.fromOffset(math.clamp(ak,620,1000),math.clamp(al,320,500))
 end
 end
 
@@ -4083,6 +4101,28 @@ end)
 
 InstanceFactory.Draggable(ak,ad,0.5)
 
+local dotField = createInstance("Frame", "DotField", ak, {
+    Size = UDim2.fromScale(1, 1),
+    BackgroundTransparency = 1,
+    Active = false,
+    ZIndex = 0,
+})
+for row = 1, 13 do
+    for column = 1, 25 do
+        createInstance("Frame", dotField, {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            Position = UDim2.fromScale(column / 26, row / 14),
+            Size = UDim2.fromOffset(3, 3),
+            BackgroundColor3 = Color3.fromRGB(110, 122, 146),
+            BackgroundTransparency = 0.72,
+            BorderSizePixel = 0,
+            Active = false,
+            ZIndex = 0,
+            Elements = {Corner = UDim.new(1, 0)},
+        })
+    end
+end
+
 local al=createInstance("Folder","Components",ak)
 local am=createInstance("Folder","Dropdowns",I)
 
@@ -4097,7 +4137,7 @@ AutomaticSize=Enum.AutomaticSize.XY,
 Position=UDim2.new(0,15,0.5,0),
 AnchorPoint=Vector2.new(0,0.5),
 Text=ae.Title,
-TextSize=12,
+TextSize=15,
 BackgroundTransparency=1,
 ThemeTag={
 TextColor3="Colors.Text.Default",
@@ -4113,7 +4153,7 @@ Text=ae.SubTitle,
 BackgroundTransparency=1,
 TextXAlignment="Left",
 TextYAlignment="Bottom",
-TextSize=8,
+TextSize=11,
 ThemeTag={
 TextColor3="Colors.Text.Dark",
 Font="Font.Normal"
@@ -4234,7 +4274,7 @@ af.TabSize=az.X.Offset
 end)
 
 InstanceFactory.Draggable(aw,ad,0.68,function(az,aA,aB,aC)
-return UDim2.fromOffset(math.clamp(aA,850,1000),math.clamp(aC,480,500))
+return UDim2.fromOffset(math.clamp(aA,620,1000),math.clamp(aC,320,500))
 end)
 
 InstanceFactory.Draggable(ax,ad,0.68,function(aA,aB)

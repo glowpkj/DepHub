@@ -34,14 +34,11 @@ DemonUI.__index = DemonUI
 -- Window options shared by every game so the interface is identical everywhere.
 -- Changing anything here changes it for all games at once.
 --
--- Size is a large fixed pixel size. RedzLib reads the starting window size from
--- Library.Default.UISize (a UDim2), not from MakeWindow options. The UI keeps a
--- native 1:1 scale and enforces a large minimum size so old saved settings cannot
--- reopen the panel as a tiny window.
+-- Tamanho inicial em pixels, na escala nativa do painel.
 local WINDOW_OPTIONS = {
     Title = "DepHub",
     SubTitle = "DepHub",
-    Size = { 900, 500 },
+    Size = { 680, 360 },
     -- The global open/close key is bound by the adapter and can be overridden per run.
     ToggleKey = Enum.KeyCode.B
 }
@@ -403,7 +400,7 @@ function DemonUI.new(options)
     local library = loadLibrary()
 
     -- MakeWindow ignores a Size option; set the default UDim2 before constructing
-    -- the window. The library clamps this to 850..1000 by 480..500 pixels.
+    -- the window. The library applies the same limits used during resize.
     local size = options.Size or WINDOW_OPTIONS.Size
     if type(size) == "table" and type(size[1]) == "number" and type(size[2]) == "number"
         and type(library.Default) == "table" then

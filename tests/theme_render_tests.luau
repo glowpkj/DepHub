@@ -713,7 +713,7 @@ do
 
         -- The fixed large size is written where the real library reads it.
         local appliedSize = ui.Library.Default and ui.Library.Default.UISize
-        check(appliedSize and appliedSize.X.Offset == 900 and appliedSize.Y.Offset == 500, "the shell applies the 900x500 size")
+        check(appliedSize and appliedSize.X.Offset == 680 and appliedSize.Y.Offset == 360, "the shell applies the 680x360 size")
 
         local mainFrame = ui.Window:GetElements().MainFrame
         local inputService = renderServices.UserInputService
