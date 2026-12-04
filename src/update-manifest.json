@@ -1,13 +1,13 @@
 {
   "schema": 2,
-  "generatedAt": "2026-12-04T04:06:37.829501+00:00",
-  "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+  "generatedAt": "2026-12-04T04:06:55.953605+00:00",
+  "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
   "version": "0.1.72",
   "games": {
     "66654135": {
       "name": "Murder Mystery 2",
-      "version": "71d73270ee94624141417246b035e326b27c9a2bb2b4e7d5656fc862a3cf3d69",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "2e23831ac0d2605c1eb12ece6953786776d2110a3c99237370a4c9310da5017b",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -30,8 +30,8 @@
     },
     "994732206": {
       "name": "Blox Fruits Sea 2",
-      "version": "036aeaead6dce1a04dcbad5b247330f0aa5b4959b18e5044e843e69f21f81833",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "a86ba06a16641082dfcdb86ea40274ff8bc5de215e8187043a00592dae3d6d5f",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -57,8 +57,8 @@
     },
     "1316421563": {
       "name": "Volleyball 4.2",
-      "version": "9149eb1dbaf7c51a2b586665d0a3397627bfd6aba3d243ef789df3bcef22bbc0",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "2bfb19b7f44b93c2389dc83d0ebff3925dcafb2a5a8705fc75fd272a83d98c9b",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -78,8 +78,8 @@
     },
     "3808081382": {
       "name": "The Strongest Battlegrounds",
-      "version": "67078800cb0e7bc753d3ebd88d5b48fe9f0a233eb05bd4ccd908b9cfd1ee63c2",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "94f911d4b3939f20611605d08e8ffd9e777315b2ab141448f67bef60e9c8e110",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -100,8 +100,8 @@
     },
     "114234929420007": {
       "name": "Blood Strike",
-      "version": "f4412ecb22f2d8b0d1806d664cb79cd22d97cc2b6e83b029c79bd98ac5c2055e",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "ec28eb5be6994967af852fb9369561366e90a0947820cf5ca59b66ae01e17ebf",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -118,8 +118,8 @@
     },
     "107778070777162": {
       "name": "Steal An Egg",
-      "version": "9971fbae76db5ccdda4423f6384145ed2c21fc45dbf9ef89c576569b6d942a64",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "f4a4345b861219d8ca8f8637763e90a9a50aef1609cb1ae4b13a5fb3170bad19",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -136,8 +136,8 @@
     },
     "119048529960596": {
       "name": "Restaurant Tycoon 3",
-      "version": "43e025983d0d78475fd6f7df3995a683bc7e86b6a5368cc142541c75eb61edcd",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "2d1763253d69f04061c3c3d2bff76acee40eb2658a22141722d3f4d4a0927da4",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -163,8 +163,8 @@
     },
     "85211729168715": {
       "name": "Blox Fruits Sea 1",
-      "version": "14a25510c20a6e07a327b2627bd087650080798f61fcdc716ff704ff52105c3e",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "670e29ab6bb8016cb40c89145733d22b7792e9bbbb277dfd9d0251736bbbe845",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -190,8 +190,8 @@
     },
     "84822469255086": {
       "name": "Noob Piece",
-      "version": "79ad56c45f5c53d728e92ad8465fce0843b951287a2731a3b0e15009fde591f2",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "41307d5241769440644a5647acae79286f01fafd25b4837d5a6fd36f8f984122",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -220,8 +220,8 @@
     },
     "93978595733734": {
       "name": "Violence District",
-      "version": "e0e6a84884cd8ecf8b0c4487db5835175c60d08bb2c2d9c33bc7b4b372f43480",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "4e2f77c23d535c29e828d069afa8b8b2bf74c33cc34b7bd1a1fa041e299cade2",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -238,8 +238,8 @@
     },
     "4658598196": {
       "name": "Attack on Titan Revolution",
-      "version": "02c176ca7b3d1cdeb701762885c02f51129afb66cfdb3923f1bc8a91eb22fa6f",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "28cffbe1355903eba0a345db9b92d540760e3aefea5fbd65e866cbc3bbce53ba",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -261,8 +261,8 @@
     },
     "103076400317371": {
       "name": "Steal An Exu",
-      "version": "702a8409ccd3fddc5eb60aeca8f77eccd70b75f2660efd612094ff21bea70297",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "1e8a0e89e3a630863228ffe311c5ecb0be49c588bd3e07c0db2732139ec16eea",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
@@ -285,8 +285,8 @@
     },
     "4777817887": {
       "name": "Blade Ball",
-      "version": "c2ad973f71cc2a93a7f41ec4cec173d874b60802c28f1b5efeabc91a2196b5f0",
-      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "version": "9e0257d70a5ea596666900e4e2183a40c8b84c64570570ce0a0a85d88691dda1",
+      "commit": "0d182c36365670489391ed5f3df4df5b66adfb64",
       "files": [
         "DepHub.lua",
         "src/version.txt",
