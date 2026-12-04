@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generatedAt": "2026-11-07T17:03:53.467255+00:00",
-  "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
-  "version": "0.1.71",
+  "generatedAt": "2026-12-04T04:06:37.829501+00:00",
+  "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+  "version": "0.1.72",
   "games": {
     "66654135": {
       "name": "Murder Mystery 2",
-      "version": "f68b1ed3c9b7ed6679f3e5b041c172f1db2c9f4ead8577c98b357cd958052c00",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "71d73270ee94624141417246b035e326b27c9a2bb2b4e7d5656fc862a3cf3d69",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -30,12 +30,12 @@
     },
     "994732206": {
       "name": "Blox Fruits Sea 2",
-      "version": "4ddb414197cad43e9d11dfbf7c25734af7de75090fece732fa4bec0fee18b3a9",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "036aeaead6dce1a04dcbad5b247330f0aa5b4959b18e5044e843e69f21f81833",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -57,12 +57,12 @@
     },
     "1316421563": {
       "name": "Volleyball 4.2",
-      "version": "a52d2212a4532fc5c2ebe2c167be9f1fc009794224437d2628b29d7731523c50",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "9149eb1dbaf7c51a2b586665d0a3397627bfd6aba3d243ef789df3bcef22bbc0",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -78,12 +78,12 @@
     },
     "3808081382": {
       "name": "The Strongest Battlegrounds",
-      "version": "74ae65ec57684fe38179582be2cf7b321d65af16d8cf009895d453eb8d192983",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "67078800cb0e7bc753d3ebd88d5b48fe9f0a233eb05bd4ccd908b9cfd1ee63c2",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -100,12 +100,12 @@
     },
     "114234929420007": {
       "name": "Blood Strike",
-      "version": "ff7e15c4fb38b19259c33d29908a5db2acf52db7f7c248ad22224bec12e7d935",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "f4412ecb22f2d8b0d1806d664cb79cd22d97cc2b6e83b029c79bd98ac5c2055e",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -118,12 +118,12 @@
     },
     "107778070777162": {
       "name": "Steal An Egg",
-      "version": "d797339abfb48710c5ff09f6fcca50aca2aeff0ccd24e9c3a50be992ad67463a",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "9971fbae76db5ccdda4423f6384145ed2c21fc45dbf9ef89c576569b6d942a64",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -136,12 +136,12 @@
     },
     "119048529960596": {
       "name": "Restaurant Tycoon 3",
-      "version": "746ee9df418ed9af42c235ec58044acd33f26391759fcb197b82ae3c3434a07b",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "43e025983d0d78475fd6f7df3995a683bc7e86b6a5368cc142541c75eb61edcd",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -163,12 +163,12 @@
     },
     "85211729168715": {
       "name": "Blox Fruits Sea 1",
-      "version": "22469c38859e9239a62eb9cabd3070ffc33748a191c538f586661dc7be24ee81",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "14a25510c20a6e07a327b2627bd087650080798f61fcdc716ff704ff52105c3e",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -190,12 +190,12 @@
     },
     "84822469255086": {
       "name": "Noob Piece",
-      "version": "7a5b6c5bb99edf7bf60abdc13529138f7bc308386b7dcaba93a13609bc1d440c",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "79ad56c45f5c53d728e92ad8465fce0843b951287a2731a3b0e15009fde591f2",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -220,12 +220,12 @@
     },
     "93978595733734": {
       "name": "Violence District",
-      "version": "9ab2749e0579894a104986f88bfb39c69291a6547980d32653091362d2cf6603",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "e0e6a84884cd8ecf8b0c4487db5835175c60d08bb2c2d9c33bc7b4b372f43480",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -238,12 +238,12 @@
     },
     "4658598196": {
       "name": "Attack on Titan Revolution",
-      "version": "cb26823ec48a8f4503cfddd640318245f331591a448bbc7e5e8fa5c612c9600f",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "02c176ca7b3d1cdeb701762885c02f51129afb66cfdb3923f1bc8a91eb22fa6f",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -261,12 +261,12 @@
     },
     "103076400317371": {
       "name": "Steal An Exu",
-      "version": "1783a2710b35e43a1d96158bea91439d2a80b92a14811934bcecb1c532b2e17b",
-      "commit": "6e06f055a4a84aa127a681a4cc72ed9c72c80310",
+      "version": "702a8409ccd3fddc5eb60aeca8f77eccd70b75f2660efd612094ff21bea70297",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
       "files": [
         "DepHub.lua",
         "src/version.txt",
-        "src/core/demon-ui.lua",
+        "src/core/ui-adapter.lua",
         "src/core/ui-kit.lua",
         "src/core/config-store.lua",
         "src/dephubv2lib.lua",
@@ -282,42 +282,57 @@
         "src/games/features/stealanexu/autoplace.lua",
         "src/games/updates/103076400317371.txt"
       ]
+    },
+    "4777817887": {
+      "name": "Blade Ball",
+      "version": "c2ad973f71cc2a93a7f41ec4cec173d874b60802c28f1b5efeabc91a2196b5f0",
+      "commit": "e45e269a7f8a90a809ed6a8dbbe5e60073464cca",
+      "files": [
+        "DepHub.lua",
+        "src/version.txt",
+        "src/core/ui-adapter.lua",
+        "src/core/ui-kit.lua",
+        "src/core/updater.lua",
+        "src/core/diagnostics.lua",
+        "src/games/blade-ball.lua",
+        "src/games/updates/4777817887.txt"
+      ]
     }
   },
   "recentUpdates": [
     {
-      "Version": "6e06f05",
-      "Date": "2026-11-07T14:03:45-03:00",
+      "Version": "e45e269",
+      "Date": "2026-12-04T01:06:34-03:00",
       "Changes": [
-        "feat(ui): show active panel toggle key"
+        "Release Blade Ball updates in DepHub v0.1.72"
       ]
     },
     {
-      "Version": "b878da9",
-      "Date": "2026-11-07T14:03:30-03:00",
+      "Version": "fc15c56",
+      "Date": "2026-12-04T01:04:09-03:00",
       "Changes": [
-        "feat(ui): add configurable panel toggle key"
+        "Use the realBall attribute for training and match balls"
       ]
     },
     {
-      "Version": "ffa830d",
-      "Date": "2026-11-07T14:01:09-03:00",
+      "Version": "cc041e4",
+      "Date": "2026-12-04T01:03:25-03:00",
       "Changes": [
-        "fix(volleyball): keep original jump physics"
+        "Send F for Blade Ball Auto Hit"
       ]
     },
     {
-      "Version": "dffc6e9",
-      "Date": "2026-11-07T14:00:59-03:00",
+      "Version": "7b37126",
+      "Date": "2026-12-04T01:03:01-03:00",
       "Changes": [
-        "fix(volleyball): preserve native jump mechanics"
+        "Support Blade Ball training balls"
       ]
     },
     {
-      "Version": "f25a13e",
-      "Date": "2026-11-07T13:59:59-03:00",
+      "Version": "a603a21",
+      "Date": "2026-12-04T01:02:18-03:00",
       "Changes": [
-        "fix(volleyball): report jump bypass activation failures"
+        "Show the adjustable Blade Ball hitbox"
       ]
     }
   ]
