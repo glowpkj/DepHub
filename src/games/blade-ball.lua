@@ -25,8 +25,42 @@ function State:GetRealBall()
     return nil
 end
 
+function State:SetRealBallEnabled(value)
+    local enabled = value == true
+    if self.Destroyed or self.RealBallEnabled == enabled then return end
+    self.RealBallEnabled = enabled
+
+    if enabled then
+        local highlight = Instance.new("Highlight")
+        highlight.Name = "DepHubRealBall"
+        highlight.FillColor = Color3.fromRGB(75, 220, 255)
+        highlight.FillTransparency = 0.72
+        highlight.OutlineColor = Color3.fromRGB(220, 250, 255)
+        highlight.OutlineTransparency = 0.1
+        highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+        highlight.Enabled = false
+        highlight.Parent = game:GetService("Workspace")
+        self.RealBallHighlight = highlight
+
+        local function update()
+            local ball = self:GetRealBall()
+            if highlight.Adornee ~= ball then
+                highlight.Adornee = ball
+                highlight.Enabled = ball ~= nil
+            end
+        end
+        self.RealBallConnection = game:GetService("RunService").Heartbeat:Connect(update)
+        update()
+    else
+        self.RealBallConnection:Disconnect()
+        self.RealBallConnection = nil
+        self.RealBallHighlight:Destroy()
+        self.RealBallHighlight = nil
+    end
+end
+
 function State:Destroy()
-    self.RealBallEnabled = false
+    self:SetRealBallEnabled(false)
     self.Destroyed = true
     if env[STATE_KEY] == self then env[STATE_KEY] = nil end
     if env.__DEPHUB.BladeBall == self then env.__DEPHUB.BladeBall = nil end
@@ -40,9 +74,7 @@ local Kit = env.__DEPHUB.UIKit
 local section = Kit and Kit.Panel("Detection", "Combat", "REAL BALL", "Left")
 if section then
     section:CreateToggle("Real Ball", false, function(value)
-        if not State.Destroyed then
-            State.RealBallEnabled = value == true
-        end
+        State:SetRealBallEnabled(value)
     end)
 end
 
