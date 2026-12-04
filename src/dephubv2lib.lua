@@ -3058,10 +3058,6 @@ self.SelectedTab=av
 end
 end
 
-function ag:Minimize()
-ab.Visible=not ab.Visible
-end
-
 function ag:MakeTab(av)
 local aw=av[1]or av.Name or av.Title
 local ax=av[2]or av.Icon or av.Image
@@ -3188,6 +3184,31 @@ Y=av.Dropdowns
 ab=av.MainFrame
 ad=av.UIScale
 ae=av.Flags
+
+local visibilityScale = createInstance("UIScale", "VisibilityScale", ax, {Scale = 0.94})
+local showTween = TweenService:Create(visibilityScale, TweenInfo.new(0.28, Enum.EasingStyle.Back), {Scale = 1})
+local hideTween = TweenService:Create(visibilityScale, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Scale = 0.94})
+local requestedVisible = true
+
+u(hideTween.Completed, function(state)
+    if state == Enum.PlaybackState.Completed and not requestedVisible then
+        ax.Visible = false
+    end
+end)
+
+function ag:Minimize()
+    requestedVisible = not requestedVisible
+    if requestedVisible then
+        hideTween:Cancel()
+        ax.Visible = true
+        showTween:Play()
+    else
+        showTween:Cancel()
+        hideTween:Play()
+    end
+end
+
+showTween:Play()
 
 local aC=ax.Size
 local aD=0
@@ -4102,22 +4123,21 @@ end)
 InstanceFactory.Draggable(ak,ad,0.5)
 
 local dotField = createInstance("Frame", "DotField", ak, {
-    Size = UDim2.fromScale(1, 1),
+    Position = UDim2.fromOffset(0, 28),
+    Size = UDim2.new(1, 0, 1, -28),
     BackgroundTransparency = 1,
     Active = false,
-    ZIndex = 0,
 })
-for row = 1, 13 do
-    for column = 1, 25 do
+for row = 1, 11 do
+    for column = 1, 24 do
         createInstance("Frame", dotField, {
             AnchorPoint = Vector2.new(0.5, 0.5),
-            Position = UDim2.fromScale(column / 26, row / 14),
-            Size = UDim2.fromOffset(3, 3),
-            BackgroundColor3 = Color3.fromRGB(110, 122, 146),
-            BackgroundTransparency = 0.72,
+            Position = UDim2.fromScale(column / 25, row / 12),
+            Size = UDim2.fromOffset(4, 4),
+            BackgroundColor3 = Color3.fromRGB(110, 110, 110),
+            BackgroundTransparency = 0.22,
             BorderSizePixel = 0,
             Active = false,
-            ZIndex = 0,
             Elements = {Corner = UDim.new(1, 0)},
         })
     end
@@ -4320,7 +4340,7 @@ Flags=ag
 }
 
 u(aq.Activated,function()
-as:MinimizeButton()
+as:Minimize()
 end)
 
 u(ar.Activated,function()

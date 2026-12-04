@@ -162,7 +162,16 @@ do
             GetKeysPressed = function() return {} end,
         },
         TweenService = {
-            Create = function() return {Play = function() end, Cancel = function() end, Completed = renderSignal()} end,
+            Create = function(target)
+                local completed = renderSignal()
+                return {
+                    Play = function()
+                        if target.Name == "VisibilityScale" then completed:Fire("Completed") end
+                    end,
+                    Cancel = function() end,
+                    Completed = completed,
+                }
+            end,
         },
         HttpService = {
             JSONDecode = function() return {} end,
@@ -220,7 +229,7 @@ do
         Keyboard = renderEnumItem("UserInputType", "Keyboard", 4),
     }
     renderEnum.UserInputState = {End = 1}
-    renderEnum.PlaybackState = {Playing = 1}
+    renderEnum.PlaybackState = {Playing = 1, Completed = "Completed"}
 
     local renderColor3 = setmetatable({}, {
         __index = function(_, key)
